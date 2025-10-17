@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mes Produits - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="creator.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="ri-menu-line"></i>
+    </button>
+
+    <div class="creator-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <img
+              src="../images/logo-site.png"
+              alt="Mahmadah Logo"
+              class="logo-img"
+            />
+            <h2>Mahmadah Shop</h2>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+            <i class="ri-dashboard-line"></i>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="products.html" class="nav-item active">
+            <i class="ri-shirt-line"></i>
+            <span>Mes Produits</span>
+          </a>
+          <a href="orders.html" class="nav-item">
+            <i class="ri-shopping-bag-line"></i>
+            <span>Commandes</span>
+          </a>
+          <a href="boost.html" class="nav-item">
+            <i class="ri-rocket-line"></i>
+            <span>Booster</span>
+          </a>
+          <a href="analytics.html" class="nav-item">
+            <i class="ri-bar-chart-line"></i>
+            <span>Analyses</span>
+          </a>
+          <a href="chat.html" class="nav-item">
+            <i class="ri-message-3-line"></i>
+            <span>Messages</span>
+            <span class="notification-badge">3</span>
+          </a>
+          <a href="profile.html" class="nav-item">
+            <i class="ri-user-settings-line"></i>
+            <span>Profil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn">
+            <i class="ri-logout-box-line"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="content-header">
+          <div class="header-title">
+            <h1>Mes Produits</h1>
+            <p>Gérez votre catalogue de produits</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" id="addProductBtn">
+              <i class="ri-add-line"></i>
+              Ajouter un Produit
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <!-- Filter & Search -->
+          <div class="dashboard-card" style="margin-bottom: 1.5rem">
+            <div class="card-content">
+              <div
+                style="
+                  display: flex;
+                  gap: 0.85rem;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <div class="search-box" style="flex: 1; min-width: 220px">
+                  <i class="ri-search-line search-icon"></i>
+                  <input
+                    type="text"
+                    id="searchProducts"
+                    placeholder="Rechercher un produit..."
+                    class="search-input"
+                  />
+                </div>
+                <div class="select-wrapper">
+                  <i class="ri-list-check select-icon"></i>
+                  <select id="filterCategory" class="select-input">
+                    <option value="">Toutes catégories</option>
+                    <option value="montres">Montres</option>
+                    <option value="sacs">Sacs</option>
+                    <option value="chaussures">Chaussures</option>
+                    <option value="bijoux">Bijoux</option>
+                    <option value="vetements">Vêtements</option>
+                  </select>
+                </div>
+                <div class="select-wrapper">
+                  <i class="ri-filter-line select-icon"></i>
+                  <select id="filterStatus" class="select-input">
+                    <option value="">Tous statuts</option>
+                    <option value="active">Actif</option>
+                    <option value="draft">Brouillon</option>
+                    <option value="boosted">Boosté</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="products-grid" id="productsGrid">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/montre-femme.jpg"
+                  alt="Montre"
+                  class="product-image"
+                />
+                <div
+                  class="boost-status active"
+                  style="position: absolute; top: 10px; right: 10px"
+                >
+                  Boostée
+                </div>
+              </div>
+              <div class="product-info">
+                <h4>Montre Élégante Femme</h4>
+                <p class="product-price">25,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 245 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 12 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img src="../images/sac.jpg" alt="Sac" class="product-image" />
+              </div>
+              <div class="product-info">
+                <h4>Sac à Main Premium</h4>
+                <p class="product-price">45,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 156 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 8 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/chaussure-femme.jpg"
+                  alt="Chaussures"
+                  class="product-image"
+                />
+              </div>
+              <div class="product-info">
+                <h4>Chaussures Élégantes</h4>
+                <p class="product-price">35,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 89 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 5 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/bijou.jpg"
+                  alt="Bijou"
+                  class="product-image"
+                />
+                <div
+                  class="boost-status active"
+                  style="position: absolute; top: 10px; right: 10px"
+                >
+                  Boostée
+                </div>
+              </div>
+              <div class="product-info">
+                <h4>Bijou Précieux</h4>
+                <p class="product-price">15,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 67 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 3 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 5 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/montre-homme.jpg"
+                  alt="Montre Homme"
+                  class="product-image"
+                />
+              </div>
+              <div class="product-info">
+                <h4>Montre Homme Sport</h4>
+                <p class="product-price">30,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 134 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 7 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 6 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/femme-1.jpg"
+                  alt="Vêtement"
+                  class="product-image"
+                />
+              </div>
+              <div class="product-info">
+                <h4>Robe Élégante</h4>
+                <p class="product-price">40,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 98 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 4 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 7 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/femme-2.jpg"
+                  alt="Vêtement Femme"
+                  class="product-image"
+                />
+              </div>
+              <div class="product-info">
+                <h4>Tenue Femme Chic</h4>
+                <p class="product-price">38,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 112 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 6 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 8 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/homme-1.jpg"
+                  alt="Costume Homme"
+                  class="product-image"
+                />
+                <div
+                  class="boost-status active"
+                  style="position: absolute; top: 10px; right: 10px"
+                >
+                  Boostée
+                </div>
+              </div>
+              <div class="product-info">
+                <h4>Costume Homme Premium</h4>
+                <p class="product-price">85,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 203 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 9 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 9 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/homme-2.jpg"
+                  alt="Vêtement Homme"
+                  class="product-image"
+                />
+              </div>
+              <div class="product-info">
+                <h4>Tenue Homme Casual</h4>
+                <p class="product-price">55,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 78 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 3 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 10 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/montre-femmme-1.jpg"
+                  alt="Montre Femme"
+                  class="product-image"
+                />
+              </div>
+              <div class="product-info">
+                <h4>Montre Femme Luxury</h4>
+                <p class="product-price">48,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 167 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 11 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 11 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/montre-homme-1.jpg"
+                  alt="Montre Homme"
+                  class="product-image"
+                />
+              </div>
+              <div class="product-info">
+                <h4>Montre Homme Classic</h4>
+                <p class="product-price">52,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 145 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 8 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product Card 12 -->
+            <div class="product-card">
+              <div style="position: relative">
+                <img
+                  src="../images/montre-noir.jpg"
+                  alt="Montre Noir"
+                  class="product-image"
+                />
+                <div
+                  class="boost-status active"
+                  style="position: absolute; top: 10px; right: 10px"
+                >
+                  Boostée
+                </div>
+              </div>
+              <div class="product-info">
+                <h4>Montre Noir Premium</h4>
+                <p class="product-price">68,000 FCFA</p>
+                <div class="product-stats">
+                  <span><i class="ri-eye-line"></i> 189 vues</span> •
+                  <span><i class="ri-shopping-cart-line"></i> 10 ventes</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+                  <button
+                    class="btn btn-secondary btn-sm edit-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--gray);
+                      color: var(--gray);
+                    "
+                  >
+                    <i class="ri-edit-line"></i> Modifier
+                  </button>
+                  <button
+                    class="btn btn-danger btn-sm delete-product-btn"
+                    style="
+                      flex: 1;
+                      background: transparent;
+                      border: 1px solid var(--danger-color);
+                      color: var(--danger-color);
+                    "
+                  >
+                    <i class="ri-delete-bin-line"></i> Supprimer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productModal">
+      <div class="modal-content" style="max-width: 600px">
+        <div class="modal-header">
+          <h3 id="modalTitle">Ajouter un Produit</h3>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="productForm">
+            <div class="form-group">
+              <label for="productName">Nom du produit *</label>
+              <input type="text" id="productName" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Catégorie *</label>
+              <select id="productCategory" class="form-input" required>
+                <option value="">Sélectionner une catégorie</option>
+                <option value="montres">Montres</option>
+                <option value="sacs">Sacs</option>
+                <option value="chaussures">Chaussures</option>
+                <option value="bijoux">Bijoux</option>
+                <option value="vetements">Vêtements</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productPrice">Prix (FCFA) *</label>
+              <input
+                type="number"
+                id="productPrice"
+                class="form-input"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productStock">Stock disponible *</label>
+              <input
+                type="number"
+                id="productStock"
+                class="form-input"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productDescription">Description</label>
+              <textarea
+                id="productDescription"
+                class="form-input"
+                rows="4"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="productImage">Image du produit</label>
+              <input
+                type="file"
+                id="productImage"
+                class="form-input"
+                accept="image/*"
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelProduct">Annuler</button>
+          <button class="btn btn-primary" id="saveProduct">
+            <i class="ri-save-line"></i>
+            Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../shared/utils.js"></script>
+    <script src="creator.js"></script>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paiement - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="client.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="ri-flashlight-line"></i>
+          <h1>ÉLÉGANCE+</h1>
+        </div>
+        <div class="checkout-steps">
+          <span class="step completed">Panier</span>
+          <span class="step active">Paiement</span>
+          <span class="step">Confirmation</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="checkout-page">
+      <div class="container">
+        <div class="checkout-content">
+          <div class="checkout-form">
+            <div class="form-section">
+              <h2>Informations de livraison</h2>
+              <form id="deliveryForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="firstName">Prénom</label>
+                    <input type="text" id="firstName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName">Nom</label>
+                    <input type="text" id="lastName" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Téléphone</label>
+                  <input type="tel" id="phone" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="address">Adresse complète</label>
+                  <textarea id="address" rows="3" required></textarea>
+                </div>
+
+                <div
+                  class="pickup-points"
+                  id="pickupPoints"
+                  style="display: none"
+                >
+                  <h4>Choisissez votre point de stockage</h4>
+                  <div class="points-list">
+                    <label class="point-option">
+                      <input
+                        type="radio"
+                        name="pickupPoint"
+                        value="dakar-center"
+                      />
+                      <div class="point-details">
+                        <span class="point-name">Centre Dakar</span>
+                        <span class="point-address"
+                          >Avenue Bourguiba, près de la Poste</span
+                        >
+                        <span class="point-hours">Lun-Sam: 8h-18h</span>
+                      </div>
+                    </label>
+
+                    <label class="point-option">
+                      <input type="radio" name="pickupPoint" value="plateau" />
+                      <div class="point-details">
+                        <span class="point-name">Plateau</span>
+                        <span class="point-address"
+                          >Place de l'Indépendance</span
+                        >
+                        <span class="point-hours">Lun-Ven: 9h-17h</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="form-section">
+              <h2>Méthode de paiement</h2>
+              <div class="payment-methods">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="wave" checked />
+                  <div class="payment-details">
+                    <img
+                      src="../shared/images/wave-logo.png"
+                      alt="Wave"
+                      class="payment-logo"
+                    />
+                    <span class="payment-name">Wave</span>
+                    <span class="payment-desc">Paiement sécurisé</span>
+                  </div>
+                </label>
+
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="orange-money" />
+                  <div class="payment-details">
+                    <img
+                      src="../shared/images/orange-money-logo.png"
+                      alt="Orange Money"
+                      class="payment-logo"
+                    />
+                    <span class="payment-name">Orange Money</span>
+                    <span class="payment-desc">Paiement mobile</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="payment-form" id="paymentForm">
+                <div class="form-group">
+                  <label for="paymentPhone">Numéro de téléphone</label>
+                  <input
+                    type="tel"
+                    id="paymentPhone"
+                    placeholder="77 123 45 67"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <div class="summary-card">
+              <h3>Votre commande</h3>
+
+              <div class="order-items">
+                <div class="order-item">
+                  <img src="../images/montre-femme.jpg" alt="Montre" />
+                  <div class="item-info">
+                    <span class="item-name">Montre Élégante</span>
+                    <span class="item-qty">x1</span>
+                  </div>
+                  <span class="item-price">25,000 FCFA</span>
+                </div>
+
+                <div class="order-item">
+                  <img src="../images/sac.jpg" alt="Sac" />
+                  <div class="item-info">
+                    <span class="item-name">Sac Premium</span>
+                    <span class="item-qty">x1</span>
+                  </div>
+                  <span class="item-price">45,000 FCFA</span>
+                </div>
+              </div>
+
+              <div class="summary-totals">
+                <div class="summary-line">
+                  <span>Sous-total</span>
+                  <span>70,000 FCFA</span>
+                </div>
+                <div class="summary-line">
+                  <span>Livraison</span>
+                  <span id="deliveryCost">2,500 FCFA</span>
+                </div>
+                <div class="summary-line total">
+                  <span>Total</span>
+                  <span id="totalAmount">72,500 FCFA</span>
+                </div>
+              </div>
+
+              <button class="place-order-btn" id="placeOrder">
+                <i class="ri-secure-payment-line"></i>
+                Finaliser la commande
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Paiement en cours</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="payment-loading">
+            <div class="spinner"></div>
+            <p>Veuillez vérifier votre téléphone pour confirmer le paiement</p>
+            <div class="payment-amount">
+              <strong>Montant: 72,500 FCFA</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../shared/utils.js"></script>
+    <script src="checkout.js"></script>
+  </body>
+</html>

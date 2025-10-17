@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="creator.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="ri-menu-line"></i>
+    </button>
+
+    <div class="creator-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <img
+              src="../images/logo-site.png"
+              alt="Mahmadah Logo"
+              class="logo-img"
+            />
+            <h2>Mahmadah Shop</h2>
+          </div>
+          <span class="user-role">Créateur</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+            <i class="ri-dashboard-line"></i>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="products.html" class="nav-item">
+            <i class="ri-shirt-line"></i>
+            <span>Mes Produits</span>
+          </a>
+          <a href="orders.html" class="nav-item">
+            <i class="ri-shopping-bag-line"></i>
+            <span>Commandes</span>
+          </a>
+          <a href="boost.html" class="nav-item">
+            <i class="ri-rocket-line"></i>
+            <span>Booster</span>
+          </a>
+          <a href="analytics.html" class="nav-item">
+            <i class="ri-bar-chart-line"></i>
+            <span>Analyses</span>
+          </a>
+          <a href="chat.html" class="nav-item">
+            <i class="ri-message-3-line"></i>
+            <span>Messages</span>
+            <span class="notification-badge">3</span>
+          </a>
+          <a href="profile.html" class="nav-item active">
+            <i class="ri-user-settings-line"></i>
+            <span>Profil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn">
+            <i class="ri-logout-box-line"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="content-header">
+          <div class="header-title">
+            <h1>Mon Profil</h1>
+            <p>Gérez vos informations personnelles et paramètres</p>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <!-- Profile Header Card -->
+          <div class="dashboard-card" style="margin-bottom: 2rem">
+            <div class="card-content">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 2rem;
+                  flex-wrap: wrap;
+                "
+              >
+                <div style="position: relative">
+                  <div
+                    style="
+                      width: 120px;
+                      height: 120px;
+                      border-radius: 50%;
+                      background: linear-gradient(
+                        135deg,
+                        var(--primary-color) 0%,
+                        var(--accent-color) 100%
+                      );
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-size: 3rem;
+                      color: var(--white);
+                      box-shadow: var(--box-shadow);
+                    "
+                  >
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <button
+                    class="btn btn-primary btn-sm"
+                    style="
+                      position: absolute;
+                      bottom: 0;
+                      right: 0;
+                      border-radius: 50%;
+                      width: 40px;
+                      height: 40px;
+                      padding: 0;
+                    "
+                  >
+                    <i class="ri-camera-line"></i>
+                  </button>
+                </div>
+                <div style="flex: 1">
+                  <h2 style="margin: 0 0 0.5rem 0; color: var(--primary-color)">
+                    CreatorMode
+                  </h2>
+                  <p style="margin: 0 0 0.5rem 0; color: var(--gray)">
+                    <i class="ri-mail-line"></i> creatormode@elegance.sn
+                  </p>
+                  <p style="margin: 0 0 1rem 0; color: var(--gray)">
+                    <i class="ri-phone-line"></i> +221 77 123 45 67
+                  </p>
+                  <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+                    <div class="stat-card" style="padding: 0.75rem 1.5rem">
+                      <strong
+                        style="font-size: 1.2rem; color: var(--primary-color)"
+                        >18</strong
+                      >
+                      <p
+                        style="
+                          margin: 0;
+                          font-size: 0.85rem;
+                          color: var(--gray);
+                        "
+                      >
+                        Produits
+                      </p>
+                    </div>
+                    <div class="stat-card" style="padding: 0.75rem 1.5rem">
+                      <strong
+                        style="font-size: 1.2rem; color: var(--success-color)"
+                        >287,500 FCFA</strong
+                      >
+                      <p
+                        style="
+                          margin: 0;
+                          font-size: 0.85rem;
+                          color: var(--gray);
+                        "
+                      >
+                        Ventes totales
+                      </p>
+                    </div>
+                    <div class="stat-card" style="padding: 0.75rem 1.5rem">
+                      <strong
+                        style="font-size: 1.2rem; color: var(--accent-color)"
+                        >4.8/5</strong
+                      >
+                      <p
+                        style="
+                          margin: 0;
+                          font-size: 0.85rem;
+                          color: var(--gray);
+                        "
+                      >
+                        Note moyenne
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Tabs -->
+          <div
+            style="
+              display: flex;
+              gap: 0.5rem;
+              margin-bottom: 2rem;
+              flex-wrap: wrap;
+            "
+          >
+            <button class="btn btn-primary tab-btn active" data-tab="info">
+              <i class="ri-user-line"></i> Informations
+            </button>
+            <button class="btn btn-secondary tab-btn" data-tab="shop">
+              <i class="ri-store-line"></i> Ma Boutique
+            </button>
+            <button class="btn btn-secondary tab-btn" data-tab="payment">
+              <i class="ri-wallet-line"></i> Paiements
+            </button>
+            <button class="btn btn-secondary tab-btn" data-tab="security">
+              <i class="ri-shield-line"></i> Sécurité
+            </button>
+            <button class="btn btn-secondary tab-btn" data-tab="notifications">
+              <i class="ri-notification-line"></i> Notifications
+            </button>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="tab-content active" id="info-tab">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>Informations Personnelles</h3>
+              </div>
+              <div class="card-content">
+                <form style="display: grid; gap: 1.5rem">
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(
+                        auto-fit,
+                        minmax(250px, 1fr)
+                      );
+                      gap: 1.5rem;
+                    "
+                  >
+                    <div class="form-group">
+                      <label>Prénom</label>
+                      <input
+                        type="text"
+                        class="form-input"
+                        value="Creator"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Nom</label>
+                      <input
+                        type="text"
+                        class="form-input"
+                        value="Mode"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input
+                      type="email"
+                      class="form-input"
+                      value="creatormode@elegance.sn"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Téléphone</label>
+                    <input
+                      type="tel"
+                      class="form-input"
+                      value="+221 77 123 45 67"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Adresse</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      value="Dakar, Sénégal"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Biographie</label>
+                    <textarea class="form-input" rows="4">
+Créateur passionné de mode et d'accessoires élégants. Spécialisé dans les montres, sacs et bijoux de qualité.</textarea
+                    >
+                  </div>
+
+                  <div
+                    style="display: flex; gap: 1rem; justify-content: flex-end"
+                  >
+                    <button type="button" class="btn btn-secondary">
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                      <i class="ri-save-line"></i> Enregistrer
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="shop-tab">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>Paramètres de Ma Boutique</h3>
+              </div>
+              <div class="card-content">
+                <form style="display: grid; gap: 1.5rem">
+                  <div class="form-group">
+                    <label>Nom de la boutique</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      value="ÉLÉGANCE+ Store"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Description de la boutique</label>
+                    <textarea class="form-input" rows="4">
+Boutique en ligne spécialisée dans les accessoires de mode premium. Montres, sacs, bijoux et plus encore.</textarea
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label>Logo de la boutique</label>
+                    <input type="file" class="form-input" accept="image/*" />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Catégories principales</label>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+                      <label
+                        class="payment-option"
+                        style="
+                          background: #f8f9fa;
+                          padding: 0.5rem 1rem;
+                          border-radius: 20px;
+                        "
+                      >
+                        <input type="checkbox" checked /> Montres
+                      </label>
+                      <label
+                        class="payment-option"
+                        style="
+                          background: #f8f9fa;
+                          padding: 0.5rem 1rem;
+                          border-radius: 20px;
+                        "
+                      >
+                        <input type="checkbox" checked /> Sacs
+                      </label>
+                      <label
+                        class="payment-option"
+                        style="
+                          background: #f8f9fa;
+                          padding: 0.5rem 1rem;
+                          border-radius: 20px;
+                        "
+                      >
+                        <input type="checkbox" checked /> Bijoux
+                      </label>
+                      <label
+                        class="payment-option"
+                        style="
+                          background: #f8f9fa;
+                          padding: 0.5rem 1rem;
+                          border-radius: 20px;
+                        "
+                      >
+                        <input type="checkbox" /> Chaussures
+                      </label>
+                      <label
+                        class="payment-option"
+                        style="
+                          background: #f8f9fa;
+                          padding: 0.5rem 1rem;
+                          border-radius: 20px;
+                        "
+                      >
+                        <input type="checkbox" /> Vêtements
+                      </label>
+                    </div>
+                  </div>
+
+                  <div
+                    style="display: flex; gap: 1rem; justify-content: flex-end"
+                  >
+                    <button type="button" class="btn btn-secondary">
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                      <i class="ri-save-line"></i> Enregistrer
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="payment-tab">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>Informations de Paiement</h3>
+              </div>
+              <div class="card-content">
+                <div style="margin-bottom: 2rem">
+                  <div class="balance-card" style="max-width: 400px">
+                    <span class="balance-label">Solde disponible</span>
+                    <span class="balance-amount">45,750 FCFA</span>
+                    <button
+                      class="btn btn-secondary"
+                      style="margin-top: 1rem; width: 100%"
+                    >
+                      <i class="ri-bank-card-line"></i> Retirer les fonds
+                    </button>
+                  </div>
+                </div>
+
+                <form style="display: grid; gap: 1.5rem">
+                  <h4 style="color: var(--primary-color)">
+                    Compte de réception
+                  </h4>
+
+                  <div class="form-group">
+                    <label>Méthode de paiement préférée</label>
+                    <select class="form-input">
+                      <option>Wave</option>
+                      <option>Orange Money</option>
+                      <option>Virement bancaire</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Numéro de téléphone (Wave/Orange Money)</label>
+                    <input
+                      type="tel"
+                      class="form-input"
+                      value="+221 77 123 45 67"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Nom du titulaire du compte</label>
+                    <input
+                      type="text"
+                      class="form-input"
+                      value="Creator Mode"
+                    />
+                  </div>
+
+                  <div
+                    style="display: flex; gap: 1rem; justify-content: flex-end"
+                  >
+                    <button type="button" class="btn btn-secondary">
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                      <i class="ri-save-line"></i> Enregistrer
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="security-tab">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>Sécurité et Confidentialité</h3>
+              </div>
+              <div class="card-content">
+                <form style="display: grid; gap: 1.5rem">
+                  <h4 style="color: var(--primary-color)">
+                    Changer le mot de passe
+                  </h4>
+
+                  <div class="form-group">
+                    <label>Mot de passe actuel</label>
+                    <input type="password" class="form-input" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Nouveau mot de passe</label>
+                    <input type="password" class="form-input" required />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Confirmer le nouveau mot de passe</label>
+                    <input type="password" class="form-input" required />
+                  </div>
+
+                  <hr
+                    style="
+                      border: none;
+                      border-top: 1px solid #e9ecef;
+                      margin: 1rem 0;
+                    "
+                  />
+
+                  <h4 style="color: var(--primary-color)">
+                    Authentification à deux facteurs
+                  </h4>
+
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                      padding: 1rem;
+                      background: #f8f9fa;
+                      border-radius: 8px;
+                    "
+                  >
+                    <div>
+                      <strong
+                        >Activer l'authentification à deux facteurs</strong
+                      >
+                      <p
+                        style="
+                          margin: 0.25rem 0 0 0;
+                          color: var(--gray);
+                          font-size: 0.85rem;
+                        "
+                      >
+                        Ajoutez une couche de sécurité supplémentaire
+                      </p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div
+                    style="display: flex; gap: 1rem; justify-content: flex-end"
+                  >
+                    <button type="button" class="btn btn-secondary">
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                      <i class="ri-save-line"></i> Mettre à jour
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" id="notifications-tab">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>Préférences de Notifications</h3>
+              </div>
+              <div class="card-content">
+                <div style="display: grid; gap: 1rem">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                      padding: 1rem;
+                      background: #f8f9fa;
+                      border-radius: 8px;
+                    "
+                  >
+                    <div>
+                      <strong>Nouvelles commandes</strong>
+                      <p
+                        style="
+                          margin: 0.25rem 0 0 0;
+                          color: var(--gray);
+                          font-size: 0.85rem;
+                        "
+                      >
+                        Recevoir une notification pour chaque nouvelle commande
+                      </p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                      padding: 1rem;
+                      background: #f8f9fa;
+                      border-radius: 8px;
+                    "
+                  >
+                    <div>
+                      <strong>Messages clients</strong>
+                      <p
+                        style="
+                          margin: 0.25rem 0 0 0;
+                          color: var(--gray);
+                          font-size: 0.85rem;
+                        "
+                      >
+                        Recevoir les messages des clients en temps réel
+                      </p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                      padding: 1rem;
+                      background: #f8f9fa;
+                      border-radius: 8px;
+                    "
+                  >
+                    <div>
+                      <strong>Rapports de ventes</strong>
+                      <p
+                        style="
+                          margin: 0.25rem 0 0 0;
+                          color: var(--gray);
+                          font-size: 0.85rem;
+                        "
+                      >
+                        Recevoir les rapports de ventes hebdomadaires
+                      </p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                      padding: 1rem;
+                      background: #f8f9fa;
+                      border-radius: 8px;
+                    "
+                  >
+                    <div>
+                      <strong>Promotions et actualités</strong>
+                      <p
+                        style="
+                          margin: 0.25rem 0 0 0;
+                          color: var(--gray);
+                          font-size: 0.85rem;
+                        "
+                      >
+                        Recevoir les offres spéciales et nouvelles
+                        fonctionnalités
+                      </p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: flex-end;
+                      margin-top: 1rem;
+                    "
+                  >
+                    <button class="btn btn-primary">
+                      <i class="ri-save-line"></i> Enregistrer les préférences
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <style>
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 26px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 26px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--success-color);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(24px);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+    </style>
+
+    <script src="../shared/utils.js"></script>
+    <script src="creator.js"></script>
+    <script>
+      // Tab switching
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const tabId = this.dataset.tab;
+
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.remove("active", "btn-primary"));
+          document
+            .querySelectorAll(".tab-btn")
+            .forEach((b) => b.classList.add("btn-secondary"));
+          this.classList.remove("btn-secondary");
+          this.classList.add("active", "btn-primary");
+
+          document
+            .querySelectorAll(".tab-content")
+            .forEach((content) => content.classList.remove("active"));
+          document.getElementById(tabId + "-tab").classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

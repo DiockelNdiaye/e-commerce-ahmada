@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface Livreur - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="delivery.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+    <div class="delivery-layout">
+        <!-- Top Header -->
+        <header class="delivery-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="ri-flashlight-line"></i>
+                    <h2>ÉLÉGANCE+ Livraison</h2>
+                </div>
+                <div class="delivery-status">
+                    <div class="status-indicator online">
+                        <i class="ri-radio-button-line"></i>
+                        <span>En ligne</span>
+                    </div>
+                    <button class="status-toggle" id="statusToggle">
+                        Passer hors ligne
+                    </button>
+                </div>
+                <div class="delivery-profile">
+                    <div class="profile-info">
+                        <span class="driver-name">Amadou Diallo</span>
+                        <span class="driver-id">ID: DL001</span>
+                    </div>
+                    <div class="profile-avatar">
+                        <i class="ri-user-line"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="delivery-main">
+            <!-- Stats Row -->
+            <div class="delivery-stats">
+                <div class="stat-card">
+                    <div class="stat-icon deliveries">
+                        <i class="ri-truck-line"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>12</h3>
+                        <p>Livraisons aujourd'hui</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon earnings">
+                        <i class="ri-money-dollar-circle-line"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>18,000 FCFA</h3>
+                        <p>Gains du jour</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="ri-time-line"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>3</h3>
+                        <p>En attente</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon rating">
+                        <i class="ri-star-line"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>4.8</h3>
+                        <p>Note moyenne</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="delivery-content">
+                <!-- Left Panel: Deliveries -->
+                <div class="deliveries-panel">
+                    <div class="panel-header">
+                        <h3>Livraisons Assignées</h3>
+                        <div class="filter-tabs">
+                            <button class="tab-btn active" data-filter="pending">En attente</button>
+                            <button class="tab-btn" data-filter="pickup">À récupérer</button>
+                            <button class="tab-btn" data-filter="transit">En cours</button>
+                            <button class="tab-btn" data-filter="delivered">Livrées</button>
+                        </div>
+                    </div>
+
+                    <div class="deliveries-list" id="deliveriesList">
+                        <!-- Pending Deliveries -->
+                        <div class="delivery-item pending" data-order="EL2024001">
+                            <div class="delivery-header">
+                                <span class="order-id">#EL2024001</span>
+                                <span class="delivery-type standard">Standard</span>
+                                <span class="delivery-priority high">Priorité</span>
+                            </div>
+                            
+                            <div class="delivery-details">
+                                <div class="customer-info">
+                                    <h4>Fatou Diallo</h4>
+                                    <p><i class="ri-phone-line"></i> +221 77 123 45 67</p>
+                                    <p><i class="ri-map-pin-line"></i> Cité Keur Gorgui, Villa 45</p>
+                                </div>
+                                
+                                <div class="order-summary">
+                                    <p><strong>Produits:</strong> Montre Élégante x1, Sac Premium x1</p>
+                                    <p><strong>Total:</strong> 72,500 FCFA</p>
+                                    <p><strong>Commission:</strong> 2,000 FCFA</p>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-actions">
+                                <button class="btn btn-primary accept-btn" data-order="EL2024001">
+                                    <i class="ri-check-line"></i>
+                                    Accepter
+                                </button>
+                                <button class="btn btn-secondary details-btn" data-order="EL2024001">
+                                    <i class="ri-eye-line"></i>
+                                    Détails
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- In Transit Delivery -->
+                        <div class="delivery-item transit" data-order="EL2024002">
+                            <div class="delivery-header">
+                                <span class="order-id">#EL2024002</span>
+                                <span class="delivery-type express">Express</span>
+                                <span class="estimated-time">25 min restantes</span>
+                            </div>
+                            
+                            <div class="delivery-details">
+                                <div class="customer-info">
+                                    <h4>Moussa Kane</h4>
+                                    <p><i class="ri-phone-line"></i> +221 77 234 56 78</p>
+                                    <p><i class="ri-map-pin-line"></i> Plateau, Immeuble Fahd</p>
+                                </div>
+                                
+                                <div class="delivery-progress">
+                                    <div class="progress-step completed">
+                                        <i class="ri-check-line"></i>
+                                        <span>Récupérée</span>
+                                    </div>
+                                    <div class="progress-step active">
+                                        <i class="ri-truck-line"></i>
+                                        <span>En route</span>
+                                    </div>
+                                    <div class="progress-step">
+                                        <i class="ri-home-line"></i>
+                                        <span>Livraison</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-actions">
+                                <button class="btn btn-primary navigate-btn" data-order="EL2024002">
+                                    <i class="ri-navigation-line"></i>
+                                    Navigation
+                                </button>
+                                <button class="btn btn-success deliver-btn" data-order="EL2024002">
+                                    <i class="ri-check-double-line"></i>
+                                    Livrer
+                                </button>
+                                <button class="btn btn-secondary chat-btn" data-customer="Moussa Kane">
+                                    <i class="ri-message-3-line"></i>
+                                    Chat
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pickup Point Delivery -->
+                        <div class="delivery-item pickup-point" data-order="EL2024003">
+                            <div class="delivery-header">
+                                <span class="order-id">#EL2024003</span>
+                                <span class="delivery-type pickup">Point de Stockage</span>
+                                <span class="pickup-location">Centre Dakar</span>
+                            </div>
+                            
+                            <div class="delivery-details">
+                                <div class="pickup-info">
+                                    <h4>Livraison groupée - 5 commandes</h4>
+                                    <p><i class="ri-map-pin-line"></i> Point Centre Dakar</p>
+                                    <p><i class="ri-time-line"></i> Horaire: 14h00 - 16h00</p>
+                                </div>
+                                
+                                <div class="batch-summary">
+                                    <p><strong>Total commandes:</strong> 5</p>
+                                    <p><strong>Valeur totale:</strong> 285,000 FCFA</p>
+                                    <p><strong>Commission totale:</strong> 7,500 FCFA</p>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-actions">
+                                <button class="btn btn-primary pickup-btn" data-batch="BATCH001">
+                                    <i class="ri-package-line"></i>
+                                    Récupérer le lot
+                                </button>
+                                <button class="btn btn-secondary batch-details-btn" data-batch="BATCH001">
+                                    <i class="ri-list-check"></i>
+                                    Voir les commandes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Map & Navigation -->
+                <div class="map-panel">
+                    <div class="panel-header">
+                        <h3>Navigation</h3>
+                        <div class="map-controls">
+                            <button class="map-btn" id="centerLocation">
+                                <i class="ri-focus-3-line"></i>
+                                Ma position
+                            </button>
+                            <button class="map-btn" id="toggleTraffic">
+                                <i class="ri-traffic-light-line"></i>
+                                Trafic
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="deliveryMap" class="delivery-map"></div>
+                    
+                    <div class="current-delivery" id="currentDelivery" style="display: none;">
+                        <div class="current-info">
+                            <h4>Livraison en cours</h4>
+                            <p class="destination">Vers: <span id="currentDestination"></span></p>
+                            <p class="eta">Temps estimé: <span id="currentETA"></span></p>
+                        </div>
+                        <div class="navigation-actions">
+                            <button class="btn btn-primary" id="startNavigation">
+                                <i class="ri-navigation-line"></i>
+                                Démarrer navigation
+                            </button>
+                            <button class="btn btn-secondary" id="callCustomer">
+                                <i class="ri-phone-line"></i>
+                                Appeler client
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Delivery Confirmation Modal -->
+    <div class="modal" id="deliveryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmer la Livraison</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="delivery-confirmation">
+                    <div class="order-details">
+                        <h4>Commande #<span id="modalOrderId"></span></h4>
+                        <p>Client: <span id="modalCustomerName"></span></p>
+                    </div>
+                    
+                    <div class="confirmation-options">
+                        <label class="confirmation-method">
+                            <input type="radio" name="confirmMethod" value="code" checked>
+                            <span>Code de confirmation client</span>
+                            <input type="text" placeholder="Entrez le code" id="confirmationCode">
+                        </label>
+                        
+                        <label class="confirmation-method">
+                            <input type="radio" name="confirmMethod" value="signature">
+                            <span>Signature électronique</span>
+                            <canvas id="signatureCanvas" width="300" height="150"></canvas>
+                        </label>
+                        
+                        <label class="confirmation-method">
+                            <input type="radio" name="confirmMethod" value="photo">
+                            <span>Photo de livraison</span>
+                            <input type="file" accept="image/*" id="deliveryPhoto">
+                        </label>
+                    </div>
+                    
+                    <div class="delivery-notes">
+                        <label for="deliveryNotes">Notes de livraison (optionnel)</label>
+                        <textarea id="deliveryNotes" rows="3" placeholder="Commentaires sur la livraison..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelivery">Annuler</button>
+                <button class="btn btn-success" id="confirmDelivery">
+                    <i class="ri-check-double-line"></i>
+                    Confirmer la livraison
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="modal-content chat-modal">
+            <div class="modal-header">
+                <h3>Chat avec <span id="chatCustomerName"></span></h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be loaded here -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" placeholder="Tapez votre message..." id="messageInput">
+                    <button class="send-btn" id="sendMessage">
+                        <i class="ri-send-plane-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="delivery.js"></script>
+</body>
+</html>

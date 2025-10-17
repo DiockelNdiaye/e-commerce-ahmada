@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tableau de Bord Créateur - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="creator.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="creator-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <img
+              src="../images/logo-site.png"
+              alt="Mahmadah Logo"
+              class="logo-img"
+            />
+            <h2>Mahmadah Shop</h2>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active">
+            <i class="ri-dashboard-line"></i>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="products.html" class="nav-item">
+            <i class="ri-shirt-line"></i>
+            <span>Mes Produits</span>
+          </a>
+          <a href="orders.html" class="nav-item">
+            <i class="ri-shopping-bag-line"></i>
+            <span>Commandes</span>
+          </a>
+          <a href="boost.html" class="nav-item">
+            <i class="ri-rocket-line"></i>
+            <span>Booster</span>
+          </a>
+          <a href="analytics.html" class="nav-item">
+            <i class="ri-bar-chart-line"></i>
+            <span>Analyses</span>
+          </a>
+          <a href="chat.html" class="nav-item">
+            <i class="ri-message-3-line"></i>
+            <span>Messages</span>
+            <span class="notification-badge">3</span>
+          </a>
+          <a href="profile.html" class="nav-item">
+            <i class="ri-user-settings-line"></i>
+            <span>Profil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn">
+            <i class="ri-logout-box-line"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="content-header">
+          <div class="header-title">
+            <h1>Tableau de Bord</h1>
+            <p>Bienvenue, <strong>CreatorMode</strong></p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary">
+              <i class="ri-add-line"></i>
+              Nouveau Produit
+            </button>
+            <div class="notifications">
+              <button class="notification-btn">
+                <i class="ri-notification-line"></i>
+                <span class="notification-dot"></span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon sales">
+                <i class="ri-money-dollar-circle-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>287,500 FCFA</h3>
+                <p>Ventes ce mois</p>
+                <span class="stat-trend positive">+15.2%</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orders">
+                <i class="ri-shopping-bag-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>42</h3>
+                <p>Commandes</p>
+                <span class="stat-trend positive">+8</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon products">
+                <i class="ri-shirt-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>18</h3>
+                <p>Produits actifs</p>
+                <span class="stat-trend neutral">+2</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon boost">
+                <i class="ri-rocket-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>5</h3>
+                <p>Articles boostés</p>
+                <span class="stat-trend positive">+2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Orders & Quick Actions -->
+          <div class="dashboard-grid">
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>Commandes Récentes</h3>
+                <a href="orders.html" class="view-all">Voir tout</a>
+              </div>
+              <div class="card-content">
+                <div class="order-list">
+                  <div class="order-item">
+                    <div class="order-info">
+                      <span class="order-id">#EL2024001</span>
+                      <span class="order-customer">Fatou Diallo</span>
+                      <span class="order-product">Montre Élégante x1</span>
+                    </div>
+                    <div class="order-status">
+                      <span class="status preparing">En préparation</span>
+                      <span class="order-amount">25,000 FCFA</span>
+                    </div>
+                  </div>
+
+                  <div class="order-item">
+                    <div class="order-info">
+                      <span class="order-id">#EL2024002</span>
+                      <span class="order-customer">Moussa Kane</span>
+                      <span class="order-product">Sac Premium x1</span>
+                    </div>
+                    <div class="order-status">
+                      <span class="status shipped">Expédiée</span>
+                      <span class="order-amount">45,000 FCFA</span>
+                    </div>
+                  </div>
+
+                  <div class="order-item">
+                    <div class="order-info">
+                      <span class="order-id">#EL2024003</span>
+                      <span class="order-customer">Aissatou Sow</span>
+                      <span class="order-product">Chaussures x1</span>
+                    </div>
+                    <div class="order-status">
+                      <span class="status delivered">Livrée</span>
+                      <span class="order-amount">35,000 FCFA</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-card">
+              <div class="card-header">
+                <h3>Produits les Plus Vendus</h3>
+              </div>
+              <div class="card-content">
+                <div class="product-list">
+                  <div class="product-item">
+                    <img
+                      src="../images/montre-femme.jpg"
+                      alt="Montre"
+                      class="product-image"
+                    />
+                    <div class="product-info">
+                      <h4>Montre Élégante Femme</h4>
+                      <p>12 ventes ce mois</p>
+                    </div>
+                    <div class="product-boost">
+                      <span class="boost-status active">Boostée</span>
+                      <button class="boost-btn">
+                        <i class="ri-rocket-line"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="product-item">
+                    <img
+                      src="../images/sac.jpg"
+                      alt="Sac"
+                      class="product-image"
+                    />
+                    <div class="product-info">
+                      <h4>Sac à Main Premium</h4>
+                      <p>8 ventes ce mois</p>
+                    </div>
+                    <div class="product-boost">
+                      <span class="boost-status">Non boostée</span>
+                      <button class="boost-btn">
+                        <i class="ri-rocket-line"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Messages & Notifications -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h3>Messages Récents</h3>
+              <a href="chat.html" class="view-all">Voir tout</a>
+            </div>
+            <div class="card-content">
+              <div class="message-list">
+                <div class="message-item unread">
+                  <div class="message-avatar">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <div class="message-header">
+                      <span class="sender-name">Fatou Diallo</span>
+                      <span class="message-time">Il y a 5 min</span>
+                    </div>
+                    <p class="message-text">
+                      Bonjour, avez-vous cette montre en taille M?
+                    </p>
+                  </div>
+                  <div class="message-actions">
+                    <button class="reply-btn">Répondre</button>
+                  </div>
+                </div>
+
+                <div class="message-item">
+                  <div class="message-avatar">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <div class="message-header">
+                      <span class="sender-name">Moussa Kane</span>
+                      <span class="message-time">Il y a 1h</span>
+                    </div>
+                    <p class="message-text">Merci pour la livraison rapide!</p>
+                  </div>
+                  <div class="message-actions">
+                    <button class="reply-btn">Répondre</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../shared/utils.js"></script>
+    <script src="creator.js"></script>
+  </body>
+</html>

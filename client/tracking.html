@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suivi de Commande - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="client.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <i class="ri-flashlight-line"></i>
+          <h1>ÉLÉGANCE+</h1>
+        </div>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">ACCUEIL</a>
+          <a href="#" class="nav-link active">SUIVI COMMANDE</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="tracking-page">
+      <div class="container">
+        <div class="tracking-header">
+          <h1>Suivi de votre commande</h1>
+          <div class="order-info">
+            <span class="order-number">Commande #EL2024001</span>
+            <span class="order-date">Passée le 15 octobre 2024</span>
+          </div>
+        </div>
+
+        <div class="tracking-content">
+          <div class="order-status">
+            <div class="status-timeline">
+              <div class="status-step completed">
+                <div class="step-icon">
+                  <i class="ri-check-line"></i>
+                </div>
+                <div class="step-content">
+                  <h4>Commande confirmée</h4>
+                  <p>15 oct, 14:30</p>
+                </div>
+              </div>
+
+              <div class="status-step completed">
+                <div class="step-icon">
+                  <i class="ri-package-line"></i>
+                </div>
+                <div class="step-content">
+                  <h4>En préparation</h4>
+                  <p>15 oct, 16:45</p>
+                </div>
+              </div>
+
+              <div class="status-step active">
+                <div class="step-icon">
+                  <i class="ri-truck-line"></i>
+                </div>
+                <div class="step-content">
+                  <h4>En livraison</h4>
+                  <p>16 oct, 09:15</p>
+                </div>
+              </div>
+
+              <div class="status-step">
+                <div class="step-icon">
+                  <i class="ri-home-line"></i>
+                </div>
+                <div class="step-content">
+                  <h4>Livrée</h4>
+                  <p>En attente</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracking-map">
+            <h3>Position en temps réel</h3>
+            <div id="map" class="map-container"></div>
+            <div class="delivery-info">
+              <div class="delivery-details">
+                <h4>Informations de livraison</h4>
+                <p><strong>Livreur:</strong> Amadou Diallo</p>
+                <p><strong>Téléphone:</strong> +221 77 234 56 78</p>
+                <p><strong>Temps estimé:</strong> 25 minutes</p>
+              </div>
+              <button class="contact-delivery-btn" id="contactDelivery">
+                <i class="ri-message-3-line"></i>
+                Contacter le livreur
+              </button>
+            </div>
+          </div>
+
+          <div class="order-details">
+            <h3>Détails de la commande</h3>
+            <div class="order-items">
+              <div class="order-item">
+                <img src="../images/montre-femme.jpg" alt="Montre" />
+                <div class="item-details">
+                  <h4>Montre Élégante Femme</h4>
+                  <p>Par CreatorMode</p>
+                  <span class="item-qty">Quantité: 1</span>
+                </div>
+                <div class="item-actions">
+                  <span class="item-price">25,000 FCFA</span>
+                  <button
+                    class="contact-creator-btn"
+                    data-creator="CreatorMode"
+                  >
+                    <i class="ri-message-2-line"></i>
+                    Contacter le créateur
+                  </button>
+                </div>
+              </div>
+
+              <div class="order-item">
+                <img src="../images/sac.jpg" alt="Sac" />
+                <div class="item-details">
+                  <h4>Sac à Main Premium</h4>
+                  <p>Par LuxuryBags</p>
+                  <span class="item-qty">Quantité: 1</span>
+                </div>
+                <div class="item-actions">
+                  <span class="item-price">45,000 FCFA</span>
+                  <button class="contact-creator-btn" data-creator="LuxuryBags">
+                    <i class="ri-message-2-line"></i>
+                    Contacter le créateur
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+      <div class="modal-content chat-modal">
+        <div class="modal-header">
+          <h3 id="chatTitle">Chat avec le livreur</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="chat-messages" id="chatMessages">
+            <div class="message other">
+              <div class="message-avatar">
+                <i class="ri-user-line"></i>
+              </div>
+              <div class="message-content">
+                <p>Bonjour! Je suis en route vers votre adresse.</p>
+                <span class="message-time">10:30</span>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input">
+            <input
+              type="text"
+              placeholder="Tapez votre message..."
+              id="messageInput"
+            />
+            <button class="send-btn" id="sendMessage">
+              <i class="ri-send-plane-line"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../shared/utils.js"></script>
+    <script src="tracking.js"></script>
+  </body>
+</html>

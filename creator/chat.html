@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Messages - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="creator.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      .chat-layout {
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        height: calc(100vh - 140px);
+        gap: 0;
+        background: var(--white);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--box-shadow);
+      }
+
+      .conversations-list {
+        border-right: 1px solid #e9ecef;
+        overflow-y: auto;
+      }
+
+      .conversations-header {
+        padding: 1rem;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .conversation-item {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #f0f0f0;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .conversation-item:hover {
+        background: #f8f9fa;
+      }
+
+      .conversation-item.active {
+        background: rgba(255, 215, 0, 0.1);
+        border-left: 3px solid var(--accent-color);
+      }
+
+      .conversation-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--primary-color);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .conversation-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .conversation-name {
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 0.25rem;
+        font-size: 0.85rem;
+      }
+
+      .conversation-preview {
+        font-size: 0.75rem;
+        color: var(--gray);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .conversation-time {
+        font-size: 0.7rem;
+        color: var(--gray);
+      }
+
+      .unread-badge {
+        background: var(--danger-color);
+        color: var(--white);
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        font-weight: bold;
+      }
+
+      .chat-area {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .chat-header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .chat-messages {
+        flex: 1;
+        padding: 1rem;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      /* Custom Scrollbar for chat messages */
+      .chat-messages::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .chat-messages::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      .chat-messages::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 10px;
+      }
+
+      .chat-messages::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-color);
+      }
+
+      /* Custom Scrollbar for conversations list */
+      .conversations-list::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .conversations-list::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+      }
+
+      .conversations-list::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 10px;
+      }
+
+      .conversations-list::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-color);
+      }
+
+      .message {
+        display: flex;
+        gap: 0.75rem;
+        max-width: 70%;
+      }
+
+      .message.sent {
+        align-self: flex-end;
+        flex-direction: row-reverse;
+      }
+
+      .message-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--gray);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.85rem;
+      }
+
+      .message-content {
+        background: #f8f9fa;
+        padding: 0.6rem 0.85rem;
+        border-radius: 12px;
+        border-bottom-left-radius: 4px;
+        font-size: 0.8rem;
+      }
+
+      .message.sent .message-content {
+        background: var(--primary-color);
+        color: var(--white);
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 4px;
+      }
+
+      .message-text {
+        margin: 0 0 0.25rem 0;
+      }
+
+      .message-time {
+        font-size: 0.65rem;
+        color: var(--gray);
+      }
+
+      .message.sent .message-time {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .chat-input-area {
+        padding: 1rem 1.25rem;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        gap: 0.85rem;
+        align-items: center;
+      }
+
+      .chat-input {
+        flex: 1;
+        padding: 0.65rem 0.9rem;
+        border: 2px solid #e9ecef;
+        border-radius: 25px;
+        outline: none;
+        font-size: 0.85rem;
+      }
+
+      .chat-input:focus {
+        border-color: var(--primary-color);
+      }
+
+      @media (max-width: 968px) {
+        .chat-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .conversations-list {
+          display: none;
+        }
+
+        .conversations-list.show {
+          display: block;
+          position: absolute;
+          width: 100%;
+          z-index: 10;
+          background: var(--white);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="ri-menu-line"></i>
+    </button>
+
+    <div class="creator-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <img
+              src="../images/logo-site.png"
+              alt="Mahmadah Logo"
+              class="logo-img"
+            />
+            <h2>Mahmadah Shop</h2>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+            <i class="ri-dashboard-line"></i>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="products.html" class="nav-item">
+            <i class="ri-shirt-line"></i>
+            <span>Mes Produits</span>
+          </a>
+          <a href="orders.html" class="nav-item">
+            <i class="ri-shopping-bag-line"></i>
+            <span>Commandes</span>
+          </a>
+          <a href="boost.html" class="nav-item">
+            <i class="ri-rocket-line"></i>
+            <span>Booster</span>
+          </a>
+          <a href="analytics.html" class="nav-item">
+            <i class="ri-bar-chart-line"></i>
+            <span>Analyses</span>
+          </a>
+          <a href="chat.html" class="nav-item active">
+            <i class="ri-message-3-line"></i>
+            <span>Messages</span>
+            <span class="notification-badge">3</span>
+          </a>
+          <a href="profile.html" class="nav-item">
+            <i class="ri-user-settings-line"></i>
+            <span>Profil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn">
+            <i class="ri-logout-box-line"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="content-header">
+          <div class="header-title">
+            <h1>Messages</h1>
+            <p>Communiquez avec vos clients</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="toggleConversations">
+              <i class="ri-menu-line"></i>
+              Conversations
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <div class="chat-layout">
+            <!-- Conversations List -->
+            <div class="conversations-list" id="conversationsList">
+              <div class="conversations-header">
+                <div class="search-box">
+                  <i class="ri-search-line search-icon"></i>
+                  <input
+                    type="text"
+                    placeholder="Rechercher une conversation..."
+                    class="search-input"
+                  />
+                </div>
+              </div>
+
+              <div class="conversation-item active" data-chat="1">
+                <div class="conversation-avatar">
+                  <i class="ri-user-line"></i>
+                </div>
+                <div class="conversation-info">
+                  <div class="conversation-name">Fatou Diallo</div>
+                  <div class="conversation-preview">
+                    Bonjour, avez-vous cette montre...
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+                    gap: 0.5rem;
+                  "
+                >
+                  <div class="conversation-time">10:30</div>
+                  <div class="unread-badge">2</div>
+                </div>
+              </div>
+
+              <div class="conversation-item" data-chat="2">
+                <div class="conversation-avatar">
+                  <i class="ri-user-line"></i>
+                </div>
+                <div class="conversation-info">
+                  <div class="conversation-name">Moussa Kane</div>
+                  <div class="conversation-preview">
+                    Merci pour la livraison rapide!
+                  </div>
+                </div>
+                <div class="conversation-time">Hier</div>
+              </div>
+
+              <div class="conversation-item" data-chat="3">
+                <div class="conversation-avatar">
+                  <i class="ri-user-line"></i>
+                </div>
+                <div class="conversation-info">
+                  <div class="conversation-name">Aissatou Sow</div>
+                  <div class="conversation-preview">
+                    Le produit est parfait 👍
+                  </div>
+                </div>
+                <div class="conversation-time">2j</div>
+              </div>
+
+              <div class="conversation-item" data-chat="4">
+                <div class="conversation-avatar">
+                  <i class="ri-user-line"></i>
+                </div>
+                <div class="conversation-info">
+                  <div class="conversation-name">Ousmane Diop</div>
+                  <div class="conversation-preview">
+                    Quand est-ce disponible?
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+                    gap: 0.5rem;
+                  "
+                >
+                  <div class="conversation-time">3j</div>
+                  <div class="unread-badge">1</div>
+                </div>
+              </div>
+
+              <div class="conversation-item" data-chat="5">
+                <div class="conversation-avatar">
+                  <i class="ri-user-line"></i>
+                </div>
+                <div class="conversation-info">
+                  <div class="conversation-name">Khady Mbaye</div>
+                  <div class="conversation-preview">
+                    Les frais de livraison sont...
+                  </div>
+                </div>
+                <div class="conversation-time">5j</div>
+              </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+              <div class="chat-header">
+                <div style="display: flex; align-items: center; gap: 1rem">
+                  <div class="conversation-avatar">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <div>
+                    <h4
+                      style="
+                        margin: 0;
+                        color: var(--primary-color);
+                        font-size: 0.9rem;
+                      "
+                    >
+                      Fatou Diallo
+                    </h4>
+                    <p
+                      style="margin: 0; font-size: 0.75rem; color: var(--gray)"
+                    >
+                      En ligne
+                    </p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem">
+                  <button class="btn btn-secondary btn-sm">
+                    <i class="ri-phone-line"></i>
+                  </button>
+                  <button class="btn btn-secondary btn-sm">
+                    <i class="ri-more-2-line"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="chat-messages" id="chatMessages">
+                <div class="message received">
+                  <div class="message-avatar">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <p class="message-text">
+                      Bonjour! Je suis intéressée par la Montre Élégante Femme.
+                    </p>
+                    <span class="message-time">10:15</span>
+                  </div>
+                </div>
+
+                <div class="message received">
+                  <div class="message-avatar">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <p class="message-text">Avez-vous cette montre en stock?</p>
+                    <span class="message-time">10:16</span>
+                  </div>
+                </div>
+
+                <div class="message sent">
+                  <div class="message-avatar">
+                    <i class="ri-store-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <p class="message-text">
+                      Bonjour Fatou! Oui, la montre est disponible en stock. 😊
+                    </p>
+                    <span class="message-time">10:20</span>
+                  </div>
+                </div>
+
+                <div class="message sent">
+                  <div class="message-avatar">
+                    <i class="ri-store-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <p class="message-text">
+                      Nous avons plusieurs couleurs disponibles. Quelle couleur
+                      préférez-vous?
+                    </p>
+                    <span class="message-time">10:21</span>
+                  </div>
+                </div>
+
+                <div class="message received">
+                  <div class="message-avatar">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <p class="message-text">
+                      Parfait! Je voudrais la couleur dorée s'il vous plaît.
+                    </p>
+                    <span class="message-time">10:25</span>
+                  </div>
+                </div>
+
+                <div class="message received">
+                  <div class="message-avatar">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <div class="message-content">
+                    <p class="message-text">
+                      Les frais de livraison sont inclus?
+                    </p>
+                    <span class="message-time">10:30</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-input-area">
+                <button class="btn btn-secondary btn-sm">
+                  <i class="ri-attachment-line"></i>
+                </button>
+                <input
+                  type="text"
+                  class="chat-input"
+                  placeholder="Tapez votre message..."
+                  id="messageInput"
+                />
+                <button class="btn btn-primary" id="sendMessage">
+                  <i class="ri-send-plane-fill"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../shared/utils.js"></script>
+    <script src="creator.js"></script>
+    <script>
+      // Simple chat interaction
+      document
+        .getElementById("sendMessage")
+        .addEventListener("click", sendMessage);
+      document
+        .getElementById("messageInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            sendMessage();
+          }
+        });
+
+      function sendMessage() {
+        const input = document.getElementById("messageInput");
+        const messageText = input.value.trim();
+
+        if (messageText) {
+          const chatMessages = document.getElementById("chatMessages");
+          const messageDiv = document.createElement("div");
+          messageDiv.className = "message sent";
+          messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="ri-store-line"></i>
+                    </div>
+                    <div class="message-content">
+                        <p class="message-text">${messageText}</p>
+                        <span class="message-time">${new Date().toLocaleTimeString(
+                          "fr-FR",
+                          { hour: "2-digit", minute: "2-digit" }
+                        )}</span>
+                    </div>
+                `;
+          chatMessages.appendChild(messageDiv);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          input.value = "";
+        }
+      }
+
+      // Conversation switching
+      document.querySelectorAll(".conversation-item").forEach((item) => {
+        item.addEventListener("click", function () {
+          document
+            .querySelectorAll(".conversation-item")
+            .forEach((i) => i.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

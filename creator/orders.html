@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commandes - ÉLÉGANCE+</title>
+    <link rel="stylesheet" href="../shared/styles.css" />
+    <link rel="stylesheet" href="creator.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="ri-menu-line"></i>
+    </button>
+
+    <div class="creator-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <img
+              src="../images/logo-site.png"
+              alt="Mahmadah Logo"
+              class="logo-img"
+            />
+            <h2>Mahmadah Shop</h2>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="index.html" class="nav-item">
+            <i class="ri-dashboard-line"></i>
+            <span>Tableau de bord</span>
+          </a>
+          <a href="products.html" class="nav-item">
+            <i class="ri-shirt-line"></i>
+            <span>Mes Produits</span>
+          </a>
+          <a href="orders.html" class="nav-item active">
+            <i class="ri-shopping-bag-line"></i>
+            <span>Commandes</span>
+          </a>
+          <a href="boost.html" class="nav-item">
+            <i class="ri-rocket-line"></i>
+            <span>Booster</span>
+          </a>
+          <a href="analytics.html" class="nav-item">
+            <i class="ri-bar-chart-line"></i>
+            <span>Analyses</span>
+          </a>
+          <a href="chat.html" class="nav-item">
+            <i class="ri-message-3-line"></i>
+            <span>Messages</span>
+            <span class="notification-badge">3</span>
+          </a>
+          <a href="profile.html" class="nav-item">
+            <i class="ri-user-settings-line"></i>
+            <span>Profil</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="logout-btn">
+            <i class="ri-logout-box-line"></i>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="content-header">
+          <div class="header-title">
+            <h1>Commandes</h1>
+            <p>Gérez toutes vos commandes</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary">
+              <i class="ri-download-line"></i>
+              Exporter
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <!-- Stats Row -->
+          <div
+            class="stats-grid"
+            style="
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              margin-bottom: 2rem;
+            "
+          >
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="
+                  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+                "
+              >
+                <i class="ri-time-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>8</h3>
+                <p>En attente</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="
+                  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+                "
+              >
+                <i class="ri-truck-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>15</h3>
+                <p>En livraison</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon sales">
+                <i class="ri-checkbox-circle-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>42</h3>
+                <p>Livrées</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div
+                class="stat-icon"
+                style="
+                  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+                "
+              >
+                <i class="ri-close-circle-line"></i>
+              </div>
+              <div class="stat-details">
+                <h3>2</h3>
+                <p>Annulées</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="dashboard-card" style="margin-bottom: 2rem">
+            <div class="card-content">
+              <div
+                style="
+                  display: flex;
+                  gap: 1rem;
+                  flex-wrap: wrap;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+                  <button
+                    class="btn btn-primary btn-sm filter-tab active"
+                    data-filter="all"
+                  >
+                    Toutes
+                  </button>
+                  <button
+                    class="btn btn-secondary btn-sm filter-tab"
+                    data-filter="pending"
+                  >
+                    En attente
+                  </button>
+                  <button
+                    class="btn btn-secondary btn-sm filter-tab"
+                    data-filter="preparing"
+                  >
+                    En préparation
+                  </button>
+                  <button
+                    class="btn btn-secondary btn-sm filter-tab"
+                    data-filter="shipped"
+                  >
+                    Expédiées
+                  </button>
+                  <button
+                    class="btn btn-secondary btn-sm filter-tab"
+                    data-filter="delivered"
+                  >
+                    Livrées
+                  </button>
+                </div>
+                <div class="search-box" style="max-width: 280px">
+                  <i class="ri-search-line search-icon"></i>
+                  <input
+                    type="text"
+                    id="searchOrders"
+                    placeholder="Rechercher une commande..."
+                    class="search-input"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders List -->
+          <div class="dashboard-card">
+            <div class="card-content">
+              <div style="overflow-x: auto">
+                <table style="width: 100%; border-collapse: collapse">
+                  <thead>
+                    <tr
+                      style="border-bottom: 2px solid #e9ecef; text-align: left"
+                    >
+                      <th
+                        style="
+                          padding: 0.6rem;
+                          font-weight: 600;
+                          color: var(--primary-color);
+                          font-size: 0.75rem;
+                        "
+                      >
+                        Commande
+                      </th>
+                      <th
+                        style="
+                          padding: 0.6rem;
+                          font-weight: 600;
+                          color: var(--primary-color);
+                          font-size: 0.75rem;
+                        "
+                      >
+                        Client
+                      </th>
+                      <th
+                        style="
+                          padding: 0.6rem;
+                          font-weight: 600;
+                          color: var(--primary-color);
+                          font-size: 0.75rem;
+                        "
+                      >
+                        Produit
+                      </th>
+                      <th
+                        style="
+                          padding: 0.6rem;
+                          font-weight: 600;
+                          color: var(--primary-color);
+                          font-size: 0.75rem;
+                        "
+                      >
+                        Date
+                      </th>
+                      <th
+                        style="
+                          padding: 0.6rem;
+                          font-weight: 600;
+                          color: var(--primary-color);
+                          font-size: 0.75rem;
+                        "
+                      >
+                        Montant
+                      </th>
+                      <th
+                        style="
+                          padding: 0.6rem;
+                          font-weight: 600;
+                          color: var(--primary-color);
+                          font-size: 0.75rem;
+                        "
+                      >
+                        Statut
+                      </th>
+                      <th
+                        style="
+                          padding: 0.6rem;
+                          font-weight: 600;
+                          color: var(--primary-color);
+                          font-size: 0.75rem;
+                        "
+                      >
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersTable">
+                    <tr
+                      style="border-bottom: 1px solid #f0f0f0"
+                      class="order-row"
+                      data-status="preparing"
+                    >
+                      <td style="padding: 0.6rem">
+                        <strong
+                          style="color: var(--primary-color); font-size: 0.8rem"
+                          >#EL2024001</strong
+                        >
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div>
+                          <div style="font-weight: 500; font-size: 0.8rem">
+                            Fatou Diallo
+                          </div>
+                          <div style="font-size: 0.7rem; color: var(--gray)">
+                            +221 77 123 45 67
+                          </div>
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div
+                          style="
+                            display: flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                          "
+                        >
+                          <img
+                            src="../images/montre-femme.jpg"
+                            alt="Produit"
+                            style="
+                              width: 32px;
+                              height: 32px;
+                              object-fit: cover;
+                              border-radius: 4px;
+                            "
+                          />
+                          <span style="font-size: 0.75rem"
+                            >Montre Élégante x1</span
+                          >
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem; font-size: 0.75rem">
+                        05/10/2025
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <strong style="font-size: 0.8rem">25,000 FCFA</strong>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <span class="status preparing">En préparation</span>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div style="display: flex; gap: 0.5rem">
+                          <button
+                            class="btn btn-sm btn-primary view-order-btn"
+                            title="Voir détails"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-eye-line"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-secondary update-status-btn"
+                            title="Mettre à jour"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-refresh-line"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr
+                      style="border-bottom: 1px solid #f0f0f0"
+                      class="order-row"
+                      data-status="shipped"
+                    >
+                      <td style="padding: 0.6rem">
+                        <strong
+                          style="color: var(--primary-color); font-size: 0.8rem"
+                          >#EL2024002</strong
+                        >
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div>
+                          <div style="font-weight: 500; font-size: 0.8rem">
+                            Moussa Kane
+                          </div>
+                          <div style="font-size: 0.7rem; color: var(--gray)">
+                            +221 77 234 56 78
+                          </div>
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div
+                          style="
+                            display: flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                          "
+                        >
+                          <img
+                            src="../images/sac.jpg"
+                            alt="Produit"
+                            style="
+                              width: 32px;
+                              height: 32px;
+                              object-fit: cover;
+                              border-radius: 4px;
+                            "
+                          />
+                          <span style="font-size: 0.75rem">Sac Premium x1</span>
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem; font-size: 0.75rem">
+                        04/10/2025
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <strong style="font-size: 0.8rem">45,000 FCFA</strong>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <span class="status shipped">Expédiée</span>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div style="display: flex; gap: 0.5rem">
+                          <button
+                            class="btn btn-sm btn-primary view-order-btn"
+                            title="Voir détails"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-eye-line"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-secondary update-status-btn"
+                            title="Mettre à jour"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-refresh-line"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr
+                      style="border-bottom: 1px solid #f0f0f0"
+                      class="order-row"
+                      data-status="delivered"
+                    >
+                      <td style="padding: 0.6rem">
+                        <strong
+                          style="color: var(--primary-color); font-size: 0.8rem"
+                          >#EL2024003</strong
+                        >
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div>
+                          <div style="font-weight: 500; font-size: 0.8rem">
+                            Aissatou Sow
+                          </div>
+                          <div style="font-size: 0.7rem; color: var(--gray)">
+                            +221 77 345 67 89
+                          </div>
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div
+                          style="
+                            display: flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                          "
+                        >
+                          <img
+                            src="../images/chaussure-femme.jpg"
+                            alt="Produit"
+                            style="
+                              width: 32px;
+                              height: 32px;
+                              object-fit: cover;
+                              border-radius: 4px;
+                            "
+                          />
+                          <span style="font-size: 0.75rem">Chaussures x1</span>
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem; font-size: 0.75rem">
+                        03/10/2025
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <strong style="font-size: 0.8rem">35,000 FCFA</strong>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <span class="status delivered">Livrée</span>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div style="display: flex; gap: 0.5rem">
+                          <button
+                            class="btn btn-sm btn-primary view-order-btn"
+                            title="Voir détails"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-eye-line"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-secondary update-status-btn"
+                            title="Mettre à jour"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-refresh-line"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr
+                      style="border-bottom: 1px solid #f0f0f0"
+                      class="order-row"
+                      data-status="pending"
+                    >
+                      <td style="padding: 0.6rem">
+                        <strong
+                          style="color: var(--primary-color); font-size: 0.8rem"
+                          >#EL2024004</strong
+                        >
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div>
+                          <div style="font-weight: 500; font-size: 0.8rem">
+                            Ousmane Diop
+                          </div>
+                          <div style="font-size: 0.7rem; color: var(--gray)">
+                            +221 77 456 78 90
+                          </div>
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div
+                          style="
+                            display: flex;
+                            align-items: center;
+                            gap: 0.5rem;
+                          "
+                        >
+                          <img
+                            src="../images/bijou.jpg"
+                            alt="Produit"
+                            style="
+                              width: 32px;
+                              height: 32px;
+                              object-fit: cover;
+                              border-radius: 4px;
+                            "
+                          />
+                          <span style="font-size: 0.75rem"
+                            >Bijou Précieux x1</span
+                          >
+                        </div>
+                      </td>
+                      <td style="padding: 0.6rem; font-size: 0.75rem">
+                        06/10/2025
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <strong style="font-size: 0.8rem">15,000 FCFA</strong>
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <span
+                          class="status"
+                          style="
+                            background: rgba(255, 152, 0, 0.1);
+                            color: #ff9800;
+                            font-size: 0.6rem;
+                            padding: 0.15rem 0.5rem;
+                          "
+                          >En attente</span
+                        >
+                      </td>
+                      <td style="padding: 0.6rem">
+                        <div style="display: flex; gap: 0.5rem">
+                          <button
+                            class="btn btn-sm btn-primary view-order-btn"
+                            title="Voir détails"
+                          >
+                            <i class="ri-eye-line"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-primary view-order-btn"
+                            title="Voir détails"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-eye-line"></i>
+                          </button>
+                          <button
+                            class="btn btn-sm btn-secondary update-status-btn"
+                            title="Mettre à jour"
+                            style="padding: 0.35rem 0.5rem; font-size: 0.75rem"
+                          >
+                            <i class="ri-refresh-line"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderModal">
+      <div class="modal-content" style="max-width: 700px">
+        <div class="modal-header">
+          <h3>Détails de la Commande</h3>
+          <button class="modal-close" id="closeOrderModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="display: grid; gap: 1.5rem">
+            <div>
+              <h4 style="margin-bottom: 0.5rem; color: var(--primary-color)">
+                Informations Client
+              </h4>
+              <p><strong>Nom:</strong> Fatou Diallo</p>
+              <p><strong>Téléphone:</strong> +221 77 123 45 67</p>
+              <p><strong>Adresse:</strong> Dakar, Sénégal</p>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: 0.5rem; color: var(--primary-color)">
+                Détails Produit
+              </h4>
+              <div
+                style="
+                  display: flex;
+                  gap: 1rem;
+                  align-items: center;
+                  padding: 1rem;
+                  background: #f8f9fa;
+                  border-radius: 8px;
+                "
+              >
+                <img
+                  src="../images/montre-femme.jpg"
+                  alt="Produit"
+                  style="
+                    width: 80px;
+                    height: 80px;
+                    object-fit: cover;
+                    border-radius: 8px;
+                  "
+                />
+                <div>
+                  <h5 style="margin: 0">Montre Élégante Femme</h5>
+                  <p style="margin: 0.25rem 0; color: var(--gray)">
+                    Quantité: 1
+                  </p>
+                  <p
+                    style="
+                      margin: 0;
+                      font-weight: bold;
+                      color: var(--accent-color);
+                    "
+                  >
+                    25,000 FCFA
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: 0.5rem; color: var(--primary-color)">
+                Suivi de Commande
+              </h4>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem">
+                <div style="display: flex; align-items: center; gap: 0.5rem">
+                  <i
+                    class="ri-checkbox-circle-fill"
+                    style="color: var(--success-color)"
+                  ></i>
+                  <span>Commande reçue - 05/10/2025 10:30</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem">
+                  <i
+                    class="ri-checkbox-circle-fill"
+                    style="color: var(--success-color)"
+                  ></i>
+                  <span>En préparation - 05/10/2025 14:00</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem">
+                  <i
+                    class="ri-radio-button-line"
+                    style="color: var(--gray)"
+                  ></i>
+                  <span style="color: var(--gray)"
+                    >En attente d'expédition</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="printOrder">
+            <i class="ri-printer-line"></i>
+            Imprimer
+          </button>
+          <button class="btn btn-primary" id="updateOrderStatus">
+            <i class="ri-checkbox-line"></i>
+            Marquer comme Expédiée
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../shared/utils.js"></script>
+    <script src="creator.js"></script>
+  </body>
+</html>
